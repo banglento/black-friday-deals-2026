@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3f5f1">
+  <meta name="description" content="A thoughtful, locally cached guide to real Black Friday prices and the context behind them.">
+  <title>Brightside — Black Friday price guide</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./main.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#top" aria-label="Brightside home"><span class="brand-mark">b</span><span>brightside<span class="brand-dot">.</span></span></a>
+    <nav aria-label="Main navigation"><a class="nav-active" href="#deals">The guide</a><a href="#how">How we rate</a></nav>
+    <div class="date-stamp"><span class="live-dot"></span> BLACK FRIDAY · 2026 <span class="nav-sep">/</span> CHECKED NOV 28</div>
+  </header>
+  <main id="top">
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="eyebrow-line"></span> THE CLEAR-EYED SHOPPING LIST</div>
+        <h1>Good finds.<br><em>Better context.</em></h1>
+        <p class="hero-intro">The markdown is only half the story. Browse this year’s standout Black Friday prices, with a quick read on what makes each one worth a look.</p>
+        <div class="hero-metrics"><div><strong id="total-count">—</strong><span>checked finds</span></div><div><strong>05</strong><span>retailers</span></div><div><strong>11</strong><span>categories</span></div></div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="art-halo"></div><div class="art-card art-card-back"><span>THE PRICE</span><b>↓</b></div>
+        <div class="art-card art-card-front"><span>REAL SAVINGS</span><strong>not just<br>a sticker.</strong><i>● ● ●</i></div>
+        <div class="spark spark-a">✳</div><div class="spark spark-b">✳</div><div class="art-note">LESS HYPE<br>MORE SIGNAL</div>
+      </div>
+    </section>
+    <section class="ticker" aria-label="Guide principles"><span>PRICE CHECKED</span><b>✳</b><span>REAL RETAIL LINKS</span><b>✳</b><span>NO ALGORITHM FOG</span><b>✳</b><span>GOOD FINDS, BETTER CONTEXT</span><b>✳</b><span>PRICE CHECKED</span></section>
+    <section class="controls-wrap" id="deals">
+      <div class="section-head"><div><div class="eyebrow"><span class="eyebrow-line"></span> THE FIELD NOTES</div><h2>Worth a closer look<span class="green-period">.</span></h2></div><p>Check the deal signal, then follow through to the store for the live price.</p></div>
+      <div class="controls">
+        <label class="search-box"><span class="search-icon" aria-hidden="true">⌕</span><input id="search" type="search" placeholder="Search products, brands, stores…" aria-label="Search deals"><kbd>/</kbd></label>
+        <label class="filter-label"><span>CATEGORY</span><select id="category"><option value="">All categories</option></select></label>
+        <label class="filter-label"><span>STORE</span><select id="store"><option value="">All stores</option></select></label>
+        <label class="filter-label discount-filter"><span>MIN. OFF</span><select id="discount"><option value="0">Any savings</option><option value="10">10% or more</option><option value="20">20% or more</option><option value="30">30% or more</option><option value="40">40% or more</option><option value="50">50% or more</option></select></label>
+        <label class="filter-label sort-label"><span>SORT BY</span><select id="sort"><option value="discount">Biggest savings</option><option value="price-low">Price: low to high</option><option value="price-high">Price: high to low</option><option value="verdict">Deal signal</option></select></label>
+      </div>
+      <div class="results-line"><span id="result-count">Showing all finds</span><button id="clear" type="button">Reset filters <span>↗</span></button></div>
+      <div class="deal-grid" id="deal-grid" aria-live="polite"></div>
+      <div class="empty-state" id="empty" hidden><span>✳</span><h3>No finds on this route.</h3><p>Try a broader search or reset the filters.</p></div>
+    </section>
+    <section class="trust-panel" id="how"><div class="trust-mark">✳</div><div><div class="eyebrow">A NOTE ON THE NUMBERS</div><h2>Not every slash price is a real saving.</h2><p>Each card keeps the store’s listed reference price separate from the deal signal. “New low” and “Strong price” have supporting price-history or editorial context; “Routine” means the sale price is real, but a historic low wasn’t substantiated. Prices move fast, so the store page is the final word.</p></div><div class="trust-side"><span>LAST CHECK</span><strong>28 NOV<br>2026 · WIB</strong><span>STATIC GUIDE<br>NO TRACKERS</span></div></section>
+  </main>
+  <footer><a class="brand" href="#top"><span class="brand-mark">b</span><span>brightside<span class="brand-dot">.</span></span></a><span>Made for the moment. Use your own good judgment.</span><a href="#deals">Back to the finds ↑</a></footer>
+  <template id="deal-template">
+    <article class="deal-card"><div class="card-top"><span class="category-tag"></span><span class="discount-tag"></span></div><h3 class="product-name"></h3><div class="store-row"><span class="store-mark"></span><span class="store-name"></span><a class="shop-link" target="_blank" rel="noopener noreferrer">View at store <span>↗</span></a></div><div class="price-row"><strong class="sale-price"></strong><span class="regular-price"></span></div><div class="save-row"><span class="save-amount"></span><span>you keep</span><span class="price-context"></span></div><div class="verdict-row"><span class="verdict-icon">✳</span><span class="verdict-text"></span><button class="info-button" type="button" aria-label="Show deal evidence">i</button></div><p class="proof-text"></p><div class="card-bottom"><span class="checked-time"></span><a class="source-link" target="_blank" rel="noopener noreferrer">Source ↗</a></div></article>
+  </template>
+</body>
+</html>
